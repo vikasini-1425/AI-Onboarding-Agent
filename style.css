@@ -1,0 +1,160 @@
+/*
+ * style.css
+ * Theme: Modern Corporate Dashboard
+ * Focus: Clean aesthetics, strong hierarchy, and data professionalism.
+ */
+
+/* --- 1. Global Reset & Typography --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Professional Font */
+    background-color: #eef2f6; /* Very light, cool background */
+    color: #333333;
+}
+
+/* Ensure the main app container has proper padding */
+.stApp { 
+    padding-top: 25px;
+    padding-bottom: 25px;
+}
+
+/* Primary Headings */
+h1 {
+    color: #004d99; /* Deep Corporate Blue */
+    font-size: 2.2em;
+    font-weight: 700;
+    border-bottom: 3px solid #cfd8dc; /* Subtle grey line */
+    padding-bottom: 12px;
+    margin-bottom: 30px;
+}
+
+/* Secondary Headings (Distributor Flow, Vendor Sections) */
+h2, h3, div[data-testid="stSubheader"] {
+    color: #1a75ff; /* Vibrant Accent Blue */
+    font-weight: 600;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+/* --- 2. Buttons & Interactions --- */
+/* Universal Button Styling */
+.stButton > button {
+    border-radius: 8px; /* Slightly softer corners */
+    background: linear-gradient(135deg, #1a75ff, #004d99); /* Blue to Deep Blue Gradient */
+    color: white;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 10px 25px;
+    transition: all 0.3s cubic-bezier(.25,.8,.25,1); /* Professional transition */
+    border: none;
+    box-shadow: 0 4px 10px rgba(0, 77, 153, 0.3); /* Soft shadow */
+    cursor: pointer;
+}
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 77, 153, 0.4); /* Enhanced hover shadow */
+    background: linear-gradient(135deg, #004d99, #1a75ff); /* Subtle color shift on hover */
+}
+
+/* --- 3. Login/Register Forms --- */
+div[data-testid="stForm"] {
+    max-width: 500px; /* Constrain width for focus */
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Stronger form shadow */
+    border-top: 5px solid #1a75ff; /* Accent line */
+}
+
+/* --- 4. Vendor Cockpit: KPI/Metric Cards (Data Visualization) --- */
+div[data-testid="stMetric"] {
+    background: #ffffff; /* White background for clean data look */
+    color: #333333;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* Clear shadow */
+    border: 1px solid #e0e0e0;
+    transition: all 0.3s ease-in-out;
+}
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+/* Style the value (huge number) */
+div[data-testid="stMetric"] > div:nth-child(2) > div:nth-child(1) {
+    font-size: 32px;
+    font-weight: bold;
+    color: #1a75ff !important; /* Accent color for the metric value */
+    margin-top: 5px;
+}
+/* Style the label (text below the number) */
+div[data-testid="stMetric"] label {
+    font-weight: 500;
+    color: #666666;
+}
+
+/* --- 5. Distributor View: Content & Flow (Without Python changes) --- */
+/* Target Streamlit's progress bar for a cleaner look */
+.stProgress > div > div > div > div {
+    background-color: #4CAF50; /* Green for progress */
+}
+.stProgress > div > div > div {
+    background-color: #e0e0e0;
+}
+
+/* Simple box around the 'AI Agent Guidance' section using a generic div target */
+div[data-testid="stMarkdownContainer"]:has(h3:contains("AI Agent Guidance")) + div > div {
+    background: #ffffff;
+    border-left: 5px solid #ff9800; /* Amber/Orange accent */
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-top: 15px;
+}
+
+
+/* --- 6. Dataframes & Charts (Vendor Cockpit) --- */
+/* Wrappers around chart columns and dataframes */
+.stDataFrame, div[data-testid="stVegaLiteChart"] {
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    background: #ffffff;
+    padding: 10px;
+}
+
+/* --- 7. Chat Styling (Distributor View) --- */
+/* This relies on internal Streamlit component selectors */
+div[data-testid="stChatMessage"] {
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+div[data-testid="stChatMessage"][data-element-type="user"] {
+    background: #e0f7fa; /* Light Blue-Green */
+    color: #1a75ff;
+    text-align: right;
+}
+div[data-testid="stChatMessage"][data-element-type="assistant"] {
+    background: #f0f8ff; /* Very light Blue */
+    color: #333333;
+    text-align: left;
+}
+
+/* --- 8. Sidebar & Logout Button --- */
+div[data-testid="stSidebar"] {
+    background-color: #ffffff;
+}
+
+/* Target the Logout button specifically in the sidebar */
+div[data-testid="stSidebar"] .stButton > button {
+    background: #e53935; /* Professional Red for Action/Logout */
+    color: white;
+    margin-top: 25px;
+    width: 90%;
+    margin-left: 5%;
+}
+div[data-testid="stSidebar"] .stButton > button:hover {
+    background: #c62828;
+    transform: translateY(-1px);
+}
